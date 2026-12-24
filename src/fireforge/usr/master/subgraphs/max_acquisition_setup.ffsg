@@ -1,0 +1,169 @@
+{
+    "metadata": {
+        "projname": "max_acquisition_setup",
+        "projtype": "fireforge.subgraph",
+        "fireforge.version": "1.0.0"
+    },
+    "nodes": {
+        "input": {
+            "type": "input_subgraph",
+            "params": {}
+        },
+        "csm": {
+            "type": "espirit_calibration",
+            "params": {
+                "kernel_size": 6,
+                "threshold": 0.02,
+                "crop": 0.25,
+                "num_maps": 1
+            }
+        },
+        "tissue_mask": {
+            "type": "tissue_mask_estimate",
+            "params": {
+                "threshold_frac": 0.12,
+                "closing_iters": 2,
+                "fill_holes": true,
+                "keep_largest_component": true,
+                "min_component_frac": 0.05,
+                "dilate_iters": 2
+            }
+        },
+        "output": {
+            "type": "output_subgraph",
+            "params": {}
+        },
+        "sampling_oversampling": {
+            "type": "remove_ro_oversampling",
+            "params": {}
+        },
+        "sampling_calibration": {
+            "type": "calibration_select",
+            "params": {}
+        }
+    },
+    "node_pos": {
+        "input": [
+            22,
+            107
+        ],
+        "sampling_oversampling": [
+            168,
+            189
+        ],
+        "sampling_calibration": [
+            585,
+            76
+        ],
+        "csm": [
+            978,
+            -8
+        ],
+        "tissue_mask": [
+            696,
+            294
+        ],
+        "output": [
+            1362,
+            230
+        ]
+    },
+    "connections": [
+        [
+            "input",
+            "node",
+            "sampling_oversampling",
+            "kspace"
+        ],
+        [
+            "input",
+            "node",
+            "sampling_oversampling",
+            "reference_kspace"
+        ],
+        [
+            "input",
+            "node",
+            "sampling_oversampling",
+            "sampling_mask"
+        ],
+        [
+            "input",
+            "node",
+            "sampling_oversampling",
+            "reference_mask"
+        ],
+        [
+            "input",
+            "node",
+            "sampling_oversampling",
+            "mrd_header"
+        ],
+        [
+            "sampling_calibration",
+            "calibration_kspace",
+            "csm",
+            "calibration_kspace"
+        ],
+        [
+            "sampling_oversampling",
+            "kspace",
+            "tissue_mask",
+            "kspace"
+        ],
+        [
+            "sampling_oversampling",
+            "kspace",
+            "sampling_calibration",
+            "kspace"
+        ],
+        [
+            "sampling_oversampling",
+            "reference_kspace",
+            "sampling_calibration",
+            "reference_kspace"
+        ],
+        [
+            "sampling_oversampling",
+            "sampling_mask",
+            "sampling_calibration",
+            "sampling_mask"
+        ],
+        [
+            "sampling_oversampling",
+            "reference_mask",
+            "sampling_calibration",
+            "reference_mask"
+        ],
+        [
+            "sampling_oversampling",
+            "kspace",
+            "output",
+            "node"
+        ],
+        [
+            "sampling_calibration",
+            "calibration_kspace",
+            "output",
+            "node"
+        ],
+        [
+            "sampling_calibration",
+            "calibration_mask",
+            "output",
+            "node"
+        ],
+        [
+            "csm",
+            "csm",
+            "output",
+            "node"
+        ],
+        [
+            "tissue_mask",
+            "tissue_mask",
+            "output",
+            "node"
+        ]
+    ]
+}

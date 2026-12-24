@@ -1,0 +1,179 @@
+{
+    "metadata": {
+        "projname": "fate_sam",
+        "projtype": "fireforge.graph",
+        "fireforge.version": "1.0.0"
+    },
+    "nodes": {
+        "acquisition_input": {
+            "type": "input_recon",
+            "params": {}
+        },
+        "image_reconstruction": {
+            "type": "ifft2c",
+            "params": {}
+        },
+        "coil_combine": {
+            "type": "rss",
+            "params": {}
+        },
+        "fate_model": {
+            "type": "fate_sam_model",
+            "params": {
+                "gpu_index": 0
+            }
+        },
+        "fate_orientation": {
+            "type": "fate_sam_orient",
+            "params": {
+                "mode": "auto"
+            }
+        },
+        "fate_segmentation": {
+            "type": "fate_sam_segment",
+            "params": {
+                "top_k": 3,
+                "seeding": "per_half",
+                "seed_spacing": 8
+            }
+        },
+        "fate_restore": {
+            "type": "fate_sam_restore",
+            "params": {}
+        },
+        "mask_image_combine": {
+            "type": "mask_image_combine",
+            "params": {
+                "mode": "contour",
+                "alpha": 1.0,
+                "background_dim": 0.75,
+                "line_width": 1,
+                "halo": true,
+                "labels": "1,2",
+                "keep_largest": "off"
+            }
+        },
+        "image_output": {
+            "type": "output_img",
+            "params": {}
+        }
+    },
+    "node_pos": {
+        "acquisition_input": [
+            -180.0,
+            0.0
+        ],
+        "image_reconstruction": [
+            40.0,
+            0.0
+        ],
+        "coil_combine": [
+            260.0,
+            0.0
+        ],
+        "fate_model": [
+            166.0,
+            220.0
+        ],
+        "fate_orientation": [
+            500.0,
+            220.0
+        ],
+        "fate_segmentation": [
+            740.0,
+            220.0
+        ],
+        "fate_restore": [
+            980.0,
+            220.0
+        ],
+        "mask_image_combine": [
+            1220.0,
+            0.0
+        ],
+        "image_output": [
+            1460.0,
+            0.0
+        ]
+    },
+    "connections": [
+        [
+            "acquisition_input",
+            "kspace",
+            "image_reconstruction",
+            "kspace"
+        ],
+        [
+            "image_reconstruction",
+            "coil_img",
+            "coil_combine",
+            "coil_img"
+        ],
+        [
+            "coil_combine",
+            "img",
+            "mask_image_combine",
+            "img"
+        ],
+        [
+            "mask_image_combine",
+            "img",
+            "image_output",
+            "img"
+        ],
+        [
+            "coil_combine",
+            "img",
+            "fate_orientation",
+            "img"
+        ],
+        [
+            "fate_model",
+            "model",
+            "fate_orientation",
+            "model"
+        ],
+        [
+            "fate_orientation",
+            "img",
+            "fate_segmentation",
+            "img"
+        ],
+        [
+            "fate_model",
+            "model",
+            "fate_segmentation",
+            "model"
+        ],
+        [
+            "fate_segmentation",
+            "mask",
+            "fate_restore",
+            "mask"
+        ],
+        [
+            "fate_orientation",
+            "orientation",
+            "fate_restore",
+            "orientation"
+        ],
+        [
+            "fate_restore",
+            "mask",
+            "mask_image_combine",
+            "mask"
+        ],
+        [
+            "acquisition_input",
+            "mrd_header",
+            "fate_orientation",
+            "mrd_header"
+        ],
+        [
+            "acquisition_input",
+            "acquisition_headers",
+            "fate_orientation",
+            "acquisition_headers"
+        ]
+    ]
+}

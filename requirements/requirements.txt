@@ -1,0 +1,14 @@
+numpy
+scipy
+matplotlib
+xmltodict
+ismrmrd
+h5py
+dearpygui==2.0.0
+ismrmrd-python-tools @ git+https://github.com/ismrmrd/ismrmrd-python-tools.git
+pygrappa==0.26.3
+scikit-image
+tqdm
+pytest
+pytest-cov
+# BART is built from source; see doc/install/install.md.

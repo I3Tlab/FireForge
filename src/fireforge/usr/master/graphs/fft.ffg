@@ -1,0 +1,63 @@
+{
+    "metadata": {
+        "projname": "fft",
+        "projtype": "fireforge.graph",
+        "fireforge.version": "1.0.0"
+    },
+    "nodes": {
+        "node_1": {
+            "type": "input_recon",
+            "params": {}
+        },
+        "node_2": {
+            "type": "ifft2c",
+            "params": {}
+        },
+        "node_3": {
+            "type": "rss",
+            "params": {}
+        },
+        "node_4": {
+            "type": "output_img",
+            "params": {}
+        }
+    },
+    "node_pos": {
+        "node_1": [
+            -27.497076023391827,
+            216.27485380116963
+        ],
+        "node_2": [
+            241.67836257309943,
+            230.05555555555554
+        ],
+        "node_3": [
+            508.0,
+            136.0
+        ],
+        "node_4": [
+            771.7719298245614,
+            84.81578947368422
+        ]
+    },
+    "connections": [
+        [
+            "node_1",
+            "kspace",
+            "node_2",
+            "kspace"
+        ],
+        [
+            "node_2",
+            "coil_img",
+            "node_3",
+            "coil_img"
+        ],
+        [
+            "node_3",
+            "img",
+            "node_4",
+            "img"
+        ]
+    ]
+}

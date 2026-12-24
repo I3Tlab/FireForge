@@ -1,0 +1,63 @@
+{
+    "metadata": {
+        "projname": "reference",
+        "projtype": "fireforge.graph",
+        "fireforge.version": "1.0.0"
+    },
+    "nodes": {
+        "input": {
+            "type": "input_recon",
+            "params": {}
+        },
+        "coil_image": {
+            "type": "ifft2c",
+            "params": {}
+        },
+        "combine": {
+            "type": "rss",
+            "params": {}
+        },
+        "output": {
+            "type": "output_img",
+            "params": {}
+        }
+    },
+    "node_pos": {
+        "input": [
+            3.0,
+            -91.0
+        ],
+        "coil_image": [
+            343.0,
+            -94.0
+        ],
+        "combine": [
+            698.0,
+            -241.0
+        ],
+        "output": [
+            1064.0,
+            -342.0
+        ]
+    },
+    "connections": [
+        [
+            "input",
+            "kspace",
+            "coil_image",
+            "kspace"
+        ],
+        [
+            "coil_image",
+            "coil_img",
+            "combine",
+            "coil_img"
+        ],
+        [
+            "combine",
+            "img",
+            "output",
+            "img"
+        ]
+    ]
+}

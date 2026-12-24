@@ -1,0 +1,192 @@
+{
+    "metadata": {
+        "projname": "max_reconstruction",
+        "projtype": "fireforge.subgraph",
+        "fireforge.version": "1.0.0"
+    },
+    "nodes": {
+        "input": {
+            "type": "input_subgraph",
+            "params": {}
+        },
+        "inr_prepare": {
+            "type": "max_inr_prepare",
+            "params": {
+                "device": "cuda:0",
+                "seed": 3598
+            }
+        },
+        "inr_optimize": {
+            "type": "max_inr_optimize",
+            "params": {
+                "steps": 500,
+                "lr": 0.005,
+                "latent_lr": 0.0001,
+                "lambda_tv": 0.0
+            }
+        },
+        "inr_evaluate": {
+            "type": "max_inr_evaluate",
+            "params": {}
+        },
+        "modl_cnn": {
+            "type": "max_cnn_module",
+            "params": {
+                "feat_ch": 64,
+                "n_blocks": 15,
+                "residual_scale": 1.0,
+                "device": "cuda:0"
+            }
+        },
+        "modl_dc": {
+            "type": "max_dc_module",
+            "params": {
+                "max_iter": 10,
+                "tol": 1e-10
+            }
+        },
+        "modl_unroll": {
+            "type": "max_modl_unroll",
+            "params": {
+                "modl_steps": 2000,
+                "modl_lr": 0.0002,
+                "n_unrolls": 8,
+                "dc_lambda_init": 0.05,
+                "modl_patience": 25,
+                "slice_batch_size": 10,
+                "seed": 3598,
+                "device": "cuda:0"
+            }
+        },
+        "output": {
+            "type": "output_subgraph",
+            "params": {}
+        }
+    },
+    "node_pos": {
+        "input": [
+            565,
+            447
+        ],
+        "inr_prepare": [
+            727,
+            230
+        ],
+        "inr_optimize": [
+            1102,
+            219
+        ],
+        "inr_evaluate": [
+            1509,
+            201
+        ],
+        "modl_cnn": [
+            839,
+            501
+        ],
+        "modl_dc": [
+            1330,
+            521
+        ],
+        "modl_unroll": [
+            1870,
+            202
+        ],
+        "output": [
+            2347,
+            379
+        ]
+    },
+    "connections": [
+        [
+            "input",
+            "node",
+            "inr_prepare",
+            "kspace"
+        ],
+        [
+            "input",
+            "node",
+            "inr_prepare",
+            "csm"
+        ],
+        [
+            "input",
+            "node",
+            "inr_prepare",
+            "tissue_mask"
+        ],
+        [
+            "input",
+            "node",
+            "inr_prepare",
+            "prior_model"
+        ],
+        [
+            "input",
+            "node",
+            "modl_unroll",
+            "kspace"
+        ],
+        [
+            "input",
+            "node",
+            "modl_unroll",
+            "csm"
+        ],
+        [
+            "input",
+            "node",
+            "modl_unroll",
+            "tissue_mask"
+        ],
+        [
+            "input",
+            "node",
+            "modl_unroll",
+            "reference_image"
+        ],
+        [
+            "inr_evaluate",
+            "x_inr",
+            "modl_unroll",
+            "x_inr"
+        ],
+        [
+            "inr_prepare",
+            "fit_state",
+            "inr_optimize",
+            "fit_state"
+        ],
+        [
+            "inr_optimize",
+            "fit_state",
+            "inr_evaluate",
+            "fit_state"
+        ],
+        [
+            "modl_cnn",
+            "cnn_module",
+            "modl_unroll",
+            "cnn_module"
+        ],
+        [
+            "modl_dc",
+            "dc_module",
+            "modl_unroll",
+            "dc_module"
+        ],
+        [
+            "modl_unroll",
+            "recon_img",
+            "output",
+            "node"
+        ],
+        [
+            "modl_unroll",
+            "dx",
+            "output",
+            "node"
+        ]
+    ]
+}

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=80", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fireforgeserver"
+version = "1.0.0"
+description = "MRD streaming server and client"
+requires-python = ">=3.12"
+dependencies = ["ismrmrd>=1.14.1", "ismrmrd-python-tools", "numpy", "h5py", "matplotlib"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["fireforgeserver*"]
+
+[tool.setuptools.package-data]
+"fireforgeserver.default" = ["*.json"]

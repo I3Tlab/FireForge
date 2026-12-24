@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=80", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fireforgekit"
+version = "1.0.0"
+description = "Development kit for external FireForge nodes"
+license = "BSD-2-Clause"
+requires-python = ">=3.12"
+
+[project.scripts]
+ffkit = "fireforgekit.__main__:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["fireforgekit*"]
+    

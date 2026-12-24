@@ -1,0 +1,131 @@
+{
+    "metadata": {
+        "projname": "grappa",
+        "projtype": "fireforge.graph",
+        "fireforge.version": "1.0.0"
+    },
+    "nodes": {
+        "node_1": {
+            "type": "input_recon",
+            "params": {}
+        },
+        "node_2": {
+            "type": "grappa",
+            "params": {
+                "kernel_height": 5,
+                "kernel_width": 5,
+                "regularization": 0.01
+            }
+        },
+        "node_3": {
+            "type": "calibration_select",
+            "params": {}
+        },
+        "node_5": {
+            "type": "ifft2c",
+            "params": {}
+        },
+        "node_6": {
+            "type": "rss",
+            "params": {}
+        },
+        "node_7": {
+            "type": "output_img",
+            "params": {}
+        }
+    },
+    "node_pos": {
+        "node_1": [
+            -496.0,
+            -466.0
+        ],
+        "node_2": [
+            204.0,
+            -446.0
+        ],
+        "node_3": [
+            -42.0,
+            -172.0
+        ],
+        "node_5": [
+            622.0,
+            -132.0
+        ],
+        "node_6": [
+            854.0,
+            -84.0
+        ],
+        "node_7": [
+            826.0,
+            -377.0
+        ]
+    },
+    "connections": [
+        [
+            "node_1",
+            "kspace",
+            "node_3",
+            "kspace"
+        ],
+        [
+            "node_1",
+            "reference_kspace",
+            "node_3",
+            "reference_kspace"
+        ],
+        [
+            "node_1",
+            "sampling_mask",
+            "node_3",
+            "sampling_mask"
+        ],
+        [
+            "node_1",
+            "reference_mask",
+            "node_3",
+            "reference_mask"
+        ],
+        [
+            "node_3",
+            "calibration_kspace",
+            "node_2",
+            "calibration_kspace"
+        ],
+        [
+            "node_1",
+            "kspace",
+            "node_2",
+            "kspace"
+        ],
+        [
+            "node_3",
+            "calibration_mask",
+            "node_2",
+            "calibration_mask"
+        ],
+        [
+            "node_1",
+            "sampling_mask",
+            "node_2",
+            "sampling_mask"
+        ],
+        [
+            "node_5",
+            "coil_img",
+            "node_6",
+            "coil_img"
+        ],
+        [
+            "node_6",
+            "img",
+            "node_7",
+            "img"
+        ],
+        [
+            "node_2",
+            "kspace",
+            "node_5",
+            "kspace"
+        ]
+    ]
+}

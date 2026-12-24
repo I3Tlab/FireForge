@@ -1,0 +1,10 @@
+{
+    "sections": [
+        "MAX"
+    ],
+    "assignments": {
+        "max_acquisition_setup.ffsg": "MAX",
+        "max_prior_training.ffsg": "MAX",
+        "max_reconstruction.ffsg": "MAX"
+    }
+}

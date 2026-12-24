@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=80", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fireforge"
+version = "1.0.0"
+license = "BSD-2-Clause"
+requires-python = ">=3.12"
+dependencies = ["fireforgeserver>=1.0.0"]
+
+[project.scripts]
+fireforge = "fireforge.__main__:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["fireforge*"]
+namespaces = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"

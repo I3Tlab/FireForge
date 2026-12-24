@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=80", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fireforgedev"
+version = "1.0.0"
+description = "Fireforge development API"
+license = "BSD-2-Clause"
+requires-python = ">=3.12"
+dependencies = ["fireforge>=1.0.0"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["fireforgedev*"]

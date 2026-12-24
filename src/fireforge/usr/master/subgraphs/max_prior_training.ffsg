@@ -1,0 +1,103 @@
+{
+    "metadata": {
+        "projname": "max_prior_training",
+        "projtype": "fireforge.subgraph",
+        "fireforge.version": "1.0.0"
+    },
+    "nodes": {
+        "input": {
+            "type": "input_subgraph",
+            "params": {}
+        },
+        "augmentations_prepare": {
+            "type": "max_reference_prepare",
+            "params": {}
+        },
+        "augmentations_augment": {
+            "type": "max_apply_augmentations",
+            "params": {
+                "max_augmentations": 30
+            }
+        },
+        "prior": {
+            "type": "prior_train_from_bank",
+            "params": {
+                "steps": 500,
+                "lr": 0.001,
+                "latent_lr": 5e-05,
+                "device": "cuda:0",
+                "output_dir": ""
+            }
+        },
+        "output": {
+            "type": "output_subgraph",
+            "params": {}
+        }
+    },
+    "node_pos": {
+        "input": [
+            -115.27659574468082,
+            30.66731141199226
+        ],
+        "augmentations_prepare": [
+            251.22823984526104,
+            284.58607350096713
+        ],
+        "augmentations_augment": [
+            515.7137330754351,
+            295.6170212765957
+        ],
+        "prior": [
+            823,
+            74
+        ],
+        "output": [
+            1300,
+            170
+        ]
+    },
+    "connections": [
+        [
+            "input",
+            "node",
+            "augmentations_prepare",
+            "reference_image"
+        ],
+        [
+            "input",
+            "node",
+            "augmentations_prepare",
+            "tissue_mask"
+        ],
+        [
+            "augmentations_augment",
+            "augmentations",
+            "prior",
+            "augmentations"
+        ],
+        [
+            "input",
+            "node",
+            "prior",
+            "tissue_mask"
+        ],
+        [
+            "augmentations_prepare",
+            "prepared_reference",
+            "augmentations_augment",
+            "prepared_reference"
+        ],
+        [
+            "augmentations_prepare",
+            "prepared_mask",
+            "augmentations_augment",
+            "prepared_mask"
+        ],
+        [
+            "prior",
+            "prior_model",
+            "output",
+            "node"
+        ]
+    ]
+}

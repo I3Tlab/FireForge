@@ -1,0 +1,10 @@
+{
+    "sections": [
+        "MAX"
+    ],
+    "assignments": {
+        "max_prior_training": "MAX",
+        "max_reconstruction": "MAX",
+        "max_acquisition_setup": "MAX"
+    }
+}

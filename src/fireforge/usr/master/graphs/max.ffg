@@ -1,0 +1,143 @@
+{
+    "metadata": {
+        "projname": "max",
+        "projtype": "fireforge.graph",
+        "fireforge.version": "1.0.0"
+    },
+    "nodes": {
+        "input": {
+            "type": "input_recon",
+            "params": {}
+        },
+        "setup": {
+            "type": "max_acquisition_setup",
+            "params": {}
+        },
+        "reference": {
+            "type": "mprage_reference",
+            "params": {
+                "path": "",
+                "key": "Mprage2Flair",
+                "axis_order": "xyz"
+            }
+        },
+        "prior": {
+            "type": "max_prior_training",
+            "params": {}
+        },
+        "reconstruction": {
+            "type": "max_reconstruction",
+            "params": {}
+        },
+        "output": {
+            "type": "output_img",
+            "params": {}
+        }
+    },
+    "node_pos": {
+        "input": [
+            -848,
+            129
+        ],
+        "setup": [
+            -319,
+            260
+        ],
+        "reference": [
+            -431,
+            -110
+        ],
+        "prior": [
+            80,
+            -40
+        ],
+        "reconstruction": [
+            438,
+            156
+        ],
+        "output": [
+            780,
+            100
+        ]
+    },
+    "connections": [
+        [
+            "input",
+            "kspace",
+            "setup",
+            "kspace"
+        ],
+        [
+            "input",
+            "reference_kspace",
+            "setup",
+            "reference_kspace"
+        ],
+        [
+            "input",
+            "sampling_mask",
+            "setup",
+            "sampling_mask"
+        ],
+        [
+            "input",
+            "reference_mask",
+            "setup",
+            "reference_mask"
+        ],
+        [
+            "reference",
+            "reference_image",
+            "prior",
+            "reference_image"
+        ],
+        [
+            "setup",
+            "tissue_mask",
+            "prior",
+            "tissue_mask"
+        ],
+        [
+            "setup",
+            "kspace",
+            "reconstruction",
+            "kspace"
+        ],
+        [
+            "setup",
+            "csm",
+            "reconstruction",
+            "csm"
+        ],
+        [
+            "setup",
+            "tissue_mask",
+            "reconstruction",
+            "tissue_mask"
+        ],
+        [
+            "prior",
+            "prior_model",
+            "reconstruction",
+            "prior_model"
+        ],
+        [
+            "reconstruction",
+            "recon_img",
+            "output",
+            "img"
+        ],
+        [
+            "input",
+            "mrd_header",
+            "setup",
+            "mrd_header"
+        ],
+        [
+            "reference",
+            "reference_image",
+            "reconstruction",
+            "reference_image"
+        ]
+    ]
+}
