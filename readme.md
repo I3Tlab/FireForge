@@ -1,5 +1,9 @@
 # FireForge
 
+### **FireForge**: a visual, node-based toolbox for deploying online MRI reconstruction and processing pipelines 
+
+![FireForge walkthrough](doc/assets/walkthrough.gif)
+
 FireForge is a modular toolbox for constructing and deploying MRI processing
 workflows through a graphical, node-based interface. It provides a library of
 reusable nodes for fundamental MRI operations and allows user-defined algorithms,
