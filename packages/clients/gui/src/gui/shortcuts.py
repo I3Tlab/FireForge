@@ -33,7 +33,11 @@ def delete_selected_nodes_cb(sender, app_data):
     if app_data != dpg.mvKey_Delete:
         return
     focused = dpg.get_focused_item()
-    if focused and dpg.get_item_type(focused).startswith('mvAppItemType::mvInput'):
+    if (
+        focused
+        and dpg.does_item_exist(focused)
+        and dpg.get_item_type(focused).startswith('mvAppItemType::mvInput')
+    ):
         return
     delete_selected_nodes()
     delete_selected_links()

@@ -33,9 +33,15 @@ def test_delete_key_in_input_control_does_not_delete_selected_node(neditor, widg
     assert dpg.does_item_exist("node_1")
 
 
-def test_delete_key_with_editor_focus_deletes_selection_and_widgets(neditor):
+@pytest.mark.parametrize("stale_focus", [False, True])
+def test_delete_key_deletes_selection_and_widgets(neditor, stale_focus):
     neditor.select_nodes("node_2")
-    neditor.inputs.focused = dpg.get_alias_id("node_editor_interface")
+    if stale_focus:
+        focused = dpg.add_input_text(parent=neditor.root)
+        dpg.delete_item(focused)
+    else:
+        focused = dpg.get_alias_id("node_editor_interface")
+    neditor.inputs.focused = focused
     shortcuts.delete_selected_nodes_cb(None, dpg.mvKey_Delete)
     assert not dpg.does_item_exist("node_2")
     assert dpg.does_item_exist("node_1")
