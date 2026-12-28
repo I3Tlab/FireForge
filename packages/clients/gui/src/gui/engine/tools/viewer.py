@@ -59,7 +59,7 @@ def begin_render(viewer, slices):
 
 def render_slice(slice_data):
     """Draw one slice as a flat RGBA texture, scaled to its own range."""
-    figure = Figure(figsize=(5, 5), dpi=100)
+    figure = Figure(figsize=(5, 5), dpi=100, facecolor='none')
     canvas = FigureCanvasAgg(figure)
     axes = figure.add_axes((0, 0, 1, 1))
     axes.imshow(slice_data, cmap='gray')

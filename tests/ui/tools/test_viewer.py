@@ -16,6 +16,14 @@ from gui.engine.tools.debug import debugviewer
 pytestmark = pytest.mark.ui
 
 
+@pytest.mark.parametrize("shape, padding_axis", [((4, 8), 0), ((8, 4), 1)])
+def test_render_slice_has_transparent_padding(shape, padding_axis):
+    width, height, pixels = viewer.render_slice(np.zeros(shape))
+    alpha = pixels.reshape(height, width, 4)[..., 3]
+    assert np.all(alpha.take([0, -1], axis=padding_axis) == 0)
+    assert np.all(alpha.take(alpha.shape[padding_axis] // 2, axis=padding_axis) == 1)
+
+
 @pytest.fixture(params=[simuviewer, debugviewer], ids=["simuviewer", "debugviewer"])
 def image_viewer(ui, monkeypatch, request):
     tool = request.param
