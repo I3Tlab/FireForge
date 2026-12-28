@@ -73,25 +73,6 @@ def test_replace_failure_cleans_temporary_save(recon, ff, monkeypatch):
     assert list(path.parent.glob("*.tmp")) == []
 
 
-@pytest.mark.parametrize("name", ["", " ", ".", "..", "../manifest", "a/b", "a\\b", "C:manifest"])
-def test_manifest_export_rejects_paths(ff, name):
-    with pytest.raises(ValueError, match="filename, not a path"):
-        save.save_manifest(str(ff.tmp), name)
-
-
-@pytest.mark.parametrize("name, expected", [("export", "export.ffm"), ("export.ffm", "export.ffm"),
-                                                (" export.FFM ", "export.FFM")])
-def test_manifest_export(ff, name, expected):
-    path = save.save_manifest(str(ff.tmp), name)
-    assert Path(path).name == expected
-    assert json.loads(Path(path).read_text())["name"] == ff.constants.DEF_MNAME
-
-
-def test_named_manifest_cannot_be_saved_in_managed_directory(ff):
-    with pytest.raises(ValueError, match="outside the managed manifest directory"):
-        save.save_manifest(ff.constants.MANIFEST_DIR, "other")
-
-
 @pytest.mark.parametrize("is_subgraph", [False, True])
 def test_saving_excludes_gui_categories(recon, ff, is_subgraph):
     recon.is_subgraph = is_subgraph

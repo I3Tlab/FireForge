@@ -187,25 +187,11 @@ def test_manifest_load_populates_registry_and_palette_once(ff, custom_nodes):
     assert palette == {"Custom": [{"label": "CustomMagnitude", "u": "custom_magnitude"}]}
 
 
-def test_export_downloads_a_copy_and_the_original_cannot_be_deleted(connection, ff, monkeypatch):
+def test_managed_manifest_cannot_be_deleted(connection, ff):
     from fireforge.api import transport
-    from fireforge.api.client import manifest
 
     source = ff.tmp / "manifests" / ff.constants.DEF_MNAME
     original = source.read_bytes()
-    operations = []
-    send = transport.sender
-
-    def request(operation, arguments):
-        operations.append(operation)
-        return send(operation, arguments)
-
-    monkeypatch.setattr(transport, "sender", request)
-    target = ff.tmp / "client"
-    target.mkdir()
-    saved = manifest.export_manifest(target, "export")
-    assert operations == ["file.read"]
-    assert Path(saved["path"]).read_bytes() == original == source.read_bytes()
     with pytest.raises(Exception, match="manifest"):
-        send("file.delete", {"root": "manifests", "path": source.name})
+        transport.sender("file.delete", {"root": "manifests", "path": source.name})
     assert source.read_bytes() == original

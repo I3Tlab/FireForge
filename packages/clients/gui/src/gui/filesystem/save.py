@@ -1,12 +1,7 @@
 import dearpygui.dearpygui as dpg
 
-import fireforge.constants as constants
-
 from fireforge.api.client import graph as graph_api
 from fireforge.api.client import project as project_api
-from fireforge.api.client.manifest import export_manifest
-
-
 
 from gui.engine.rebuild import rebuild_ui
 from gui.engine.server import on_server_close
@@ -130,39 +125,3 @@ def on_save(new=False):
         
         if new:
             new_cb()
-
-def save_manifest_cb(s, a, u):
-    path = a['current_path']
-
-    def save_named_manifest(name):
-        try:
-            saved_path = export_manifest(path, name)["path"]
-        except (OSError, ValueError, RuntimeError) as error:
-            log(f"Could not save manifest: {error}", "ERR")
-            return
-        log(f"Manifest successfully saved at {saved_path}", "OK")
-
-    project_name(
-        callback=save_named_manifest,
-        title='Save Manifest',
-        label='Save',
-        default_value=constants.DEF_MNAME,
-        prompt='Enter Manifest Name',
-    )
-
-def on_save_manifest():
-    if dpg.does_item_exist('manifest_location_selector'):
-        dpg.delete_item('manifest_location_selector')
-    with dpg.file_dialog(
-        label='Select Manifest Location',
-        directory_selector=True,
-        show=False,
-        callback=save_manifest_cb,
-        tag="manifest_location_selector",
-        modal=True,
-        width=600,
-        height=400,
-    ):
-        pass
-
-    dpg.show_item('manifest_location_selector')

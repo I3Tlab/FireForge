@@ -33,7 +33,6 @@ gui --host 127.0.0.1 --master-port 65431
 | File | Save | Save the current project and edited parameters. |
 | File | Save As | Save under a different name. |
 | File | Open | Load a graph or subgraph from the library. |
-| File | Save Manifest | Export the node manifest to a chosen location and filename. |
 | Mode | Toggle SubGraph Mode | Switch a fresh project into or out of reusable subgraph mode. |
 | Run | Validate | Check the current graph and read the result in the console. |
 | Run | Compile | Generate a reconstruction module or compiled subgraph. |

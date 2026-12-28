@@ -5,23 +5,6 @@ import uuid
 import fireforge.constants as constants
 from fireforge.state import state, state_manager
 
-def save_manifest(outpath, mname=constants.DEF_MNAME):
-    mname = mname.strip()
-    if not mname or mname in {'.', '..'} or any(char in mname for char in '/\\:'):
-        raise ValueError("Enter a manifest filename, not a path.")
-    if not mname.lower().endswith('.ffm'):
-        mname += '.ffm'
-    if os.path.realpath(outpath) == os.path.realpath(constants.MANIFEST_DIR) and mname != constants.DEF_MNAME:
-        raise ValueError("Save named manifests outside the managed manifest directory.")
-
-    with open(os.path.join(constants.MANIFEST_DIR, constants.DEF_MNAME), "r", encoding="utf-8") as f:
-        contents = json.load(f)
-
-    saved_path = os.path.join(outpath, mname)
-    with open(saved_path, 'w', encoding="utf-8") as f:
-        json.dump(contents, f, indent=4)
-    return saved_path
-
 
 def setup_node(nodes):
     out = {}

@@ -27,7 +27,7 @@ from gui.engine.tools.debug.debugviewer import open_debugviewer
 from gui.engine.data.phantom import open_generate_phantom
 
 from gui.engine.server import server_creation_prompt
-from gui.filesystem.save import on_save, on_save_as, on_new, on_toggle_subgraph_mode, on_save_manifest
+from gui.filesystem.save import on_save, on_save_as, on_new, on_toggle_subgraph_mode
 from gui.filesystem.load import on_open
 
 from gui.api.window import FireForgeWindow
@@ -87,7 +87,6 @@ def build_menubar():
             dpg.add_menu_item(label='Save As', callback=on_save_as)
             dpg.add_menu_item(label='Open', callback=on_open)
             dpg.add_separator()
-            dpg.add_menu_item(label='Save Manifest', callback=on_save_manifest)
         
         with dpg.menu(label='Mode'):
             dpg.add_menu_item(label='Toggle SubGraph Mode', callback=on_toggle_subgraph_mode)
