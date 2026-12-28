@@ -27,7 +27,12 @@ def generate_phantom_cb():
     try:
         generate_phantom(output, matrix_size=matrix_size, coils=coils, oversampling=oversampling,
                          repetitions=repetitions, acceleration=acceleration, noise_level=noise_level)
-        msg, lvl = f'Generated phantom with the following params: file={output}, matrix_size={matrix_size}, coils={coils}, oversampling={oversampling}, repetitions={repetitions}, acceleration={acceleration}, noise_level={noise_level}', "OK"
+        msg, lvl = (
+            f'Generated phantom with the following params: file={output}, matrix_size={matrix_size}, '
+            f'coils={coils}, oversampling={oversampling}, repetitions={repetitions}, '
+            f'acceleration={acceleration}, noise_level={noise_level}',
+            "OK",
+        )
     except (RuntimeError, OSError, ValueError) as error:
         msg, lvl = str(error), "ERR"
     
@@ -81,7 +86,7 @@ def open_generate_phantom():
                 tag='phantom_form_acceleration'
             )
             
-            dpg.add_input_float(
+            dpg.add_input_double(
                 label='Noise Level',
                 default_value=0.05,
                 tag='phantom_form_noise_level'
