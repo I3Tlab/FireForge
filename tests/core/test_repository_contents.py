@@ -10,6 +10,7 @@ ACCOUNTS = 'src/fireforge/usr/'
 LOCAL_FOLDERS = {'data', 'debug', 'logs', 'manifests'}
 TEXT = {'.ffg', '.ffsg', '.json', '.md', '.py', '.toml', '.txt', '.yaml'}
 OTHER = {'.gitignore', 'LICENSE', 'LICENSE_cctorch', 'fflogo.ico'}
+DOCUMENTATION_ASSETS = {PurePosixPath('doc/assets/walkthrough.gif')}
 
 
 def tracked_files():
@@ -19,10 +20,10 @@ def tracked_files():
     return [PurePosixPath(path) for path in result.stdout.split('\0') if path]
 
 
-def test_only_source_files_are_tracked():
-    # Scan data, images, documents, weights and logs do not belong in the repository.
+def test_only_allowed_files_are_tracked():
     assert [str(path) for path in tracked_files()
-            if path.suffix not in TEXT and path.name not in OTHER] == []
+            if path.suffix not in TEXT and path.name not in OTHER
+            and path not in DOCUMENTATION_ASSETS] == []
 
 
 def test_account_state_is_not_tracked():
