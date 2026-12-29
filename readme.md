@@ -1,6 +1,10 @@
 # FireForge
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.43046-B31B1B)](https://arxiv.org/abs/2612.43046)
+
 ### **FireForge**: a visual, node-based toolbox for deploying online MRI reconstruction and processing pipelines 
+
+[![Watch the FireForge demo](https://img.shields.io/badge/Watch_the_FireForge_demo-8B4040?style=flat&logo=youtube&logoColor=white)](https://youtu.be/2CHoZteeTPU)
 
 ![FireForge walkthrough](doc/assets/walkthrough.gif)
 
