@@ -10,7 +10,12 @@ ACCOUNTS = 'src/fireforge/usr/'
 LOCAL_FOLDERS = {'data', 'debug', 'logs', 'manifests'}
 TEXT = {'.ffg', '.ffsg', '.json', '.md', '.py', '.toml', '.txt', '.yaml'}
 OTHER = {'.gitignore', 'LICENSE', 'LICENSE_cctorch', 'fflogo.ico'}
-DOCUMENTATION_ASSETS = {PurePosixPath('doc/assets/walkthrough.gif')}
+DOCUMENTATION_ASSETS = {
+    PurePosixPath('doc/assets/mri-reconstruction-results-and-workflow.png'),
+    PurePosixPath('doc/assets/mri-segmentation-results-and-workflow.png'),
+    PurePosixPath('doc/assets/online-qsm-results-and-workflow.png'),
+    PurePosixPath('doc/assets/walkthrough.gif'),
+}
 
 
 def tracked_files():

@@ -2,45 +2,43 @@
 
 [![arXiv](https://img.shields.io/badge/arXiv-2612.43046-B31B1B)](https://arxiv.org/abs/2612.43046)
 
-### **FireForge**: a visual, node-based toolbox for deploying online MRI reconstruction and processing pipelines 
-
 [![Watch the FireForge demo](https://img.shields.io/badge/Watch_the_FireForge_demo-8B4040?style=flat&logo=youtube&logoColor=white)](https://youtu.be/2CHoZteeTPU)
+
+**FireForge is a visual, node-based framework for developing and deploying MRI reconstruction and processing algorithms through reproducible, shareable workflows.** Algorithms are packaged as reusable nodes with typed inputs and outputs and configurable parameters, which researchers can combine in a visual editor or programmatically using Python. FireForge validates these workflows and automatically compiles them into Python modules with a common MRD interface. The generated modules follow the same execution path offline through ModuleSimu and online through Siemens FIRE, allowing workflows to move from development and validation to scanner-integrated deployment without modification.
 
 ![FireForge walkthrough](doc/assets/walkthrough.gif)
 
-FireForge is a modular toolbox for constructing and deploying MRI processing
-workflows through a graphical, node-based interface. It provides a library of
-reusable nodes for fundamental MRI operations and allows user-defined algorithms,
-including deep learning methods, to be encapsulated as custom nodes through a
-standardized interface.
+## Scientific applications
 
-Users assemble processing nodes and connect their inputs and outputs to define the
-flow of data. FireForge validates the resulting graph and compiles it into a
-readable Python processing module. By automating code generation and handling
-MRD input and output, FireForge allows users to focus on algorithm design while
-facilitating code reuse and modularity.
+### MRI reconstruction
 
-The generated modules use the same MRD-based interface for offline and online
-processing. Workflows can be tested and debugged on previously acquired MRI data,
-with intermediate outputs inspected at individual nodes, and then deployed through
-Siemens FIRE for scanner-integrated processing without modifying the generated
-module.
+[![Online axial T2-weighted brain reconstructions returned to the scanner console by GRAPPA and MAX, alongside their FireForge workflows.](doc/assets/mri-reconstruction-results-and-workflow.png)](doc/assets/mri-reconstruction-results-and-workflow.png)
 
-FireForge is written in Python (version 3.12 or later) and uses Dear PyGui (version 2.0.0) for
-its graphical interface.
+FireForge modules reconstructed prospectively undersampled T2-weighted brain data online through Siemens FIRE and returned the images to the 3 T Prisma scanner console. GRAPPA (R = 3) and MAX (R = 4) used acquisitions from different volunteers.
+
+### MRI segmentation
+
+[![Two sagittal knee MR images with white cartilage contours marked by yellow arrows alongside the FATE-SAM reconstruction and segmentation workflow.](doc/assets/mri-segmentation-results-and-workflow.png)](doc/assets/mri-segmentation-results-and-workflow.png)
+
+The online workflow reconstructed sagittal T2-weighted fat-suppressed knee images, then used FATE-SAM, a few-shot adaptation of SAM 2, to segment cartilage from annotated support images. The scanner displayed the cartilage as white contours (yellow arrows). The bundled graph separates model loading, orientation, segmentation, and restoration into individual nodes.
+
+### Online quantitative susceptibility mapping (QSM)
+
+[![Two axial susceptibility maps returned to the scanner console through Siemens FIRE alongside the published QSM workflow.](doc/assets/online-qsm-results-and-workflow.png)](doc/assets/online-qsm-results-and-workflow.png)
+
+A FireForge-generated module processed four-echo 3D GRE brain data through Siemens FIRE. In this demonstration, it returned susceptibility maps to the scanner console 13 s after logging the acquisition geometry.
 
 ## What you can do
 
-- Design MRI reconstruction graphs with a searchable node palette, typed ports,
-  editable parameters, a minimap and reusable subgraphs.
-- Validate connections and compile graphs into Python reconstruction modules.
-- Work with 2D volumes, individual 2D slices and 3D volumes using compiler templates.
-- Generate synthetic Shepp-Logan datasets and simulate client/server reconstruction.
-- Inspect output images, browse slices and compare reconstructions with NMSE, PSNR and SSIM.
-- Diagnose pipelines using intermediate debug captures, compilation and validation logs,
-  live state and server/client output.
+- Design MRI reconstruction and processing pipelines using a visual graph editor with a searchable node palette, typed ports, configurable parameters, a minimap and reusable subgraphs.
+- Validate graph connections and compile pipelines into Python reconstruction modules.
+- Reconstruct 2D slices, 2D volumes and 3D volumes using dedicated compiler templates.
+- Generate synthetic Shepp-Logan datasets and simulate client/server reconstruction workflows.
+- Visualize reconstruction results, browse slices and evaluate image quality using NMSE, PSNR and SSIM.
+- Debug pipelines through intermediate node outputs, compilation and validation logs, live execution state and server/client logs.
 - Run an ISMRMRD server for online reconstruction.
-- Extend the node library using FFKit or automate graph construction and execution using FFDev.
+- Extend the node library with FFKit or automate graph construction and execution with FFDev.
+
 
 ## Quick start
 
@@ -72,9 +70,8 @@ Sign in with the initial local `master` account (`master` password). See the
 
 ## Graphical editor
 
-
 The editor combines the node palette, canvas, graph and subgraph libraries, and
-console. Ten dedicated tools cover organization, compilation, simulation, data,
+console. It uses Dear PyGui 2.0.0. Ten dedicated tools cover organization, compilation, simulation, data,
 metrics and debugging. The [GUI reference](doc/usage/gui.md) explains each menu,
 tool, shortcut and workflow.
 
@@ -102,6 +99,21 @@ calibration and compressed sensing operations. See [bundled projects](doc/instal
 | FireForgeServer | ISMRMRD client/server reconstruction runtime |
 | FireForgeDev (FFDev) | Python session and automation SDK |
 | FireForgeKit (FFKit) | Custom node and engine development SDK |
+
+### Research workflow architecture
+
+The desktop editor and [FFDev](doc/usage/sdk/ffdev/ffdev.md) connect to the same backend. Researchers can design and inspect workflows on a local workstation or connect to a shared GPU-equipped server through [SSH](doc/install/install.md#connect-to-a-remote-backend-over-ssh). Each FireForge account has its own workspace and backend session, which the editor and FFDev can both access. FFDev supports scripted experiments, and [FFKit](doc/usage/sdk/ffkit/ffkit.md) lets researchers add algorithms as reusable nodes.
+
+```mermaid
+flowchart TD
+    GUI[Desktop editor] <--> Backend[FireForge backend]
+    FFDev[FFDev Python scripts] <--> Backend
+    Backend --> Module[Generated Python module]
+    Module --> Offline[Offline testing with ModuleSimu]
+    Module --> Online[Online processing through Siemens FIRE]
+```
+
+For workflows that require a separate computing environment, the editor can also [connect to a remote backend over SSH](doc/install/install.md#connect-to-a-remote-backend-over-ssh).
 
 ## Documentation
 

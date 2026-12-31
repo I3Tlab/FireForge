@@ -84,6 +84,39 @@ gui
 
 FireForge creates its log, data, and debug folders when they are needed.
 
+## Connect to a remote backend over SSH
+
+Use a local desktop editor or FFDev client with a FireForge backend on a remote research server. The master and per-account daemon both listen on `127.0.0.1` on the server, so the client needs two SSH local port forwards. The master handles sign-in and returns the account's daemon port. The client then connects to that port.
+
+1. SSH into the server, activate the FireForge environment, and run `fireforge`. Leave it running. The examples use the default master port, `65431`.
+
+2. In another SSH session on the same server, activate the environment and open a Python prompt. Start or reuse the daemon for the FireForge account you plan to use locally and read its port. Closing this FFDev session leaves the daemon running.
+
+   ```python
+   from getpass import getpass
+   import fireforgedev as ff
+
+   session = ff.start_session(input("FireForge username: "), getpass("FireForge password: "))
+   print(session.port)
+   ff.stop_session()
+   ```
+
+3. On your workstation, forward both ports in one SSH connection. Replace `49160` in **both** positions with the port printed above, and replace `user@gpu-server` with your SSH login and host. Keep the SSH connection open while you work.
+
+   ```sh
+   ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:65431:127.0.0.1:65431 -L 127.0.0.1:49160:127.0.0.1:49160 user@gpu-server
+   ```
+
+4. Launch the desktop editor on your workstation and sign in with the same FireForge account used in step 2.
+
+   ```sh
+   gui --host 127.0.0.1 --master-port 65431
+   ```
+
+   For [FFDev](../usage/sdk/ffdev/ffdev.md), set `ff.sconfig.host` to `"127.0.0.1"` and `ff.sconfig.port` to the local master port before starting the session. If `65431` is already in use on your workstation, choose another local master port in the first `-L` argument and use it in the client. The local daemon port must match the remote daemon port returned to the client.
+
+Keep datasets and workflow dependencies in the server environment, where compilation and simulation run. If the master or daemon restarts, repeat steps 2 and 3 to pick up any change in the daemon port. For forwarding syntax, see the [OpenSSH manual](https://man.openbsd.org/ssh#L).
+
 ## Accounts
 
 The first start creates `src/fireforge/usr/accounts.json` with the built-in `master` account.

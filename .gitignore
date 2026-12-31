@@ -45,4 +45,8 @@ dist/
 *.zip
 *.tar
 *.gz
+
+!/doc/assets/mri-reconstruction-results-and-workflow.png
+!/doc/assets/mri-segmentation-results-and-workflow.png
+!/doc/assets/online-qsm-results-and-workflow.png
 *.7z
